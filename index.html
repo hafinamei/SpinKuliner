@@ -63,6 +63,65 @@
         </div>
     </section>
 
+
+    <!-- Daftar Makanan -->
+    <section class="card menu-card">
+        <h2>🍴 Daftar Makanan</h2>
+
+        <div class="add-menu">
+
+            <div class="input-group">
+                <label for="foodInput">Nama Makanan</label>
+                <input
+                    type="text"
+                    id="foodInput"
+                    placeholder="Contoh: Soto Ayam"
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="foodDefaultPrice">Harga</label>
+
+                <div class="price-input">
+                    <span>Rp</span>
+                    <input
+                        type="number"
+                        id="foodDefaultPrice"
+                        placeholder="15000"
+                    >
+                </div>
+            </div>
+
+            <button id="addButton">
+                Tambah
+            </button>
+
+        </div>
+
+        <ul id="foodList"></ul>
+
+        <button id="resetButton" class="reset-button">
+            🔄 Reset ke Menu Awal
+        </button>
+    </section>
+
+
+    <!-- Riwayat Pengeluaran -->
+    <section class="card expense-card">
+
+        <h2>💰 Riwayat Pengeluaran</h2>
+
+        <div id="expenseList" class="expense-list">
+            <!-- Riwayat pengeluaran akan dibuat oleh JavaScript -->
+        </div>
+
+        <div class="total-expense">
+            <span>💸 Total Pengeluaran</span>
+            <strong id="totalExpense">Rp0</strong>
+        </div>
+
+    </section>
+
 </main>
 
 </body>
