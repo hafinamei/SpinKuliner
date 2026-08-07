@@ -12,7 +12,58 @@
     <!-- Spinner -->
     <section class="card">
         <h1>🍽️ Hari Ini Makan Apa?</h1>
-    </main>
+        <p class="subtitle">Bingung pilih makanan? Biar spinner yang menentukan!</p>
+
+        <div class="spinner-wrapper">
+            <div class="pointer">▼</div>
+            <canvas id="spinnerCanvas" width="420" height="420"></canvas>
+        </div>
+
+        <button id="spinButton" class="spin-button">
+            PUTAR SPINNER ↻
+        </button>
+
+        <!-- Hasil Spinner -->
+        <div id="result" class="result hidden">
+            <span>🎉 Pilihan makanan:</span>
+            <strong id="resultText">-</strong>
+
+            <div class="result-detail">
+
+                <div class="form-group">
+                    <label for="foodDate">📅 Tanggal Makan</label>
+                    <input type="date" id="foodDate">
+                </div>
+
+                <div class="form-group">
+                    <label for="foodPrice">💰 Harga</label>
+                    <div class="price-input">
+                        <span>Rp</span>
+                        <input
+                            type="number"
+                            id="foodPrice"
+                            placeholder="15000"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="foodNote">📝 Catatan</label>
+                    <textarea
+                        id="foodNote"
+                        placeholder="Contoh: Bakso + es teh"
+                    ></textarea>
+                </div>
+
+                <button id="saveExpenseButton" class="save-button">
+                    💾 Simpan Pengeluaran
+                </button>
+
+            </div>
+        </div>
+    </section>
+
+</main>
 
 </body>
 </html>
