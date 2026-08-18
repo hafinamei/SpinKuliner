@@ -4,125 +4,204 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spinner Makanan</title>
+
     <link rel="stylesheet" href="meal.css">
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    >
 </head>
+
 <body>
+
     <main class="container">
 
-    <!-- Spinner -->
-    <section class="card">
-        <h1>🍽️ Hari Ini Makan Apa?</h1>
-        <p class="subtitle">Bingung pilih makanan? Biar spinner yang menentukan!</p>
+        <section class="card">
 
-        <div class="spinner-wrapper">
-            <div class="pointer">▼</div>
-            <canvas id="spinnerCanvas" width="420" height="420"></canvas>
-        </div>
+            <h1>
+                <i class="bi bi-egg-fried"></i>
+                Hari Ini Makan Apa?
+            </h1>
 
-        <button id="spinButton" class="spin-button">
-            PUTAR SPINNER ↻
-        </button>
+            <p class="subtitle">
+                Bingung pilih makanan? Biar spinner yang menentukan!
+            </p>
 
-        <!-- Hasil Spinner -->
-        <div id="result" class="result hidden">
-            <span>🎉 Pilihan makanan:</span>
-            <strong id="resultText">-</strong>
+            <div class="spinner-wrapper">
+                <div class="pointer">▼</div>
 
-            <div class="result-detail">
+                <canvas
+                    id="spinnerCanvas"
+                    width="420"
+                    height="420">
+                </canvas>
+            </div>
 
-                <div class="form-group">
-                    <label for="foodDate">📅 Tanggal Makan</label>
-                    <input type="date" id="foodDate">
+            <button id="spinButton" class="spin-button">
+                <i class="bi bi-arrow-repeat"></i>
+                PUTAR SPINNER
+            </button>
+            <div id="result" class="result hidden">
+
+                <span>
+                    <i class="bi bi-stars"></i>
+                    Pilihan makanan:
+                </span>
+
+                <strong id="resultText">-</strong>
+
+
+                <div class="result-detail">
+                    <div class="form-group">
+
+                        <label for="foodDate">
+                            <i class="bi bi-calendar3"></i>
+                            Tanggal Makan
+                        </label>
+
+                        <input
+                            type="date"
+                            id="foodDate"
+                        >
+
+                    </div>
+                    <div class="form-group">
+
+                        <label for="foodPrice">
+                            <i class="bi bi-cash-stack"></i>
+                            Harga
+                        </label>
+
+                        <div class="price-input">
+
+                            <span>Rp</span>
+
+                            <input
+                                type="number"
+                                id="foodPrice"
+                                placeholder="15000"
+                            >
+
+                        </div>
+
+                    </div>
+                    <div class="form-group">
+
+                        <label for="foodNote">
+                            <i class="bi bi-pencil-square"></i>
+                            Catatan
+                        </label>
+
+                        <textarea
+                            id="foodNote"
+                            placeholder="Contoh: Bakso + es teh"
+                        ></textarea>
+
+                    </div>
+                    <button
+                        id="saveExpenseButton"
+                        class="save-button"
+                    >
+                        <i class="bi bi-save"></i>
+                        Simpan Pengeluaran
+                    </button>
+
                 </div>
 
-                <div class="form-group">
-                    <label for="foodPrice">💰 Harga</label>
+            </div>
+
+        </section>
+        <section class="card menu-card">
+
+            <h2>
+                <i class="bi bi-list-ul"></i>
+                Daftar Makanan
+            </h2>
+
+
+            <div class="add-menu">
+                <div class="input-group">
+
+                    <label for="foodInput">
+                        Nama Makanan
+                    </label>
+
+                    <input
+                        type="text"
+                        id="foodInput"
+                        placeholder="Contoh: Soto Ayam"
+                    >
+
+                </div>
+                <div class="input-group">
+
+                    <label for="foodDefaultPrice">
+                        Harga
+                    </label>
+
                     <div class="price-input">
+
                         <span>Rp</span>
+
                         <input
                             type="number"
-                            id="foodPrice"
+                            id="foodDefaultPrice"
                             placeholder="15000"
                         >
+
                     </div>
-                </div>
 
-                <div class="form-group">
-                    <label for="foodNote">📝 Catatan</label>
-                    <textarea
-                        id="foodNote"
-                        placeholder="Contoh: Bakso + es teh"
-                    ></textarea>
                 </div>
-
-                <button id="saveExpenseButton" class="save-button">
-                    💾 Simpan Pengeluaran
+                <button id="addButton">
+                    <i class="bi bi-plus-lg"></i>
+                    Tambah
                 </button>
 
             </div>
-        </div>
-    </section>
-
-
-    <!-- Daftar Makanan -->
-    <section class="card menu-card">
-        <h2>🍴 Daftar Makanan</h2>
-
-        <div class="add-menu">
-
-            <div class="input-group">
-                <label for="foodInput">Nama Makanan</label>
-                <input
-                    type="text"
-                    id="foodInput"
-                    placeholder="Contoh: Soto Ayam"
-                >
-            </div>
-
-            <div class="input-group">
-                <label for="foodDefaultPrice">Harga</label>
-
-                <div class="price-input">
-                    <span>Rp</span>
-                    <input
-                        type="number"
-                        id="foodDefaultPrice"
-                        placeholder="15000"
-                    >
-                </div>
-            </div>
-
-            <button id="addButton">
-                Tambah
+            <ul id="foodList"></ul>
+            <!-- Reset -->
+            <button
+                id="resetButton"
+                class="reset-button"
+            >
+                <i class="bi bi-arrow-counterclockwise"></i>
+                Reset ke Menu Awal
             </button>
 
-        </div>
+        </section>
 
-        <ul id="foodList"></ul>
+        <section class="card expense-card">
 
-        <button id="resetButton" class="reset-button">
-            🔄 Reset ke Menu Awal
-        </button>
-    </section>
+            <h2>
+                <i class="bi bi-receipt"></i>
+                Riwayat Pengeluaran
+            </h2>
+
+            <div
+                id="expenseList"
+                class="expense-list"
+            >
+            </div>
+
+            <div class="total-expense">
+
+                <span>
+                    <i class="bi bi-wallet2"></i>
+                    Total Pengeluaran
+                </span>
+
+                <strong id="totalExpense">
+                    Rp0
+                </strong>
+
+            </div>
+
+        </section>
+
+    </main>
 
 
-    <!-- Riwayat Pengeluaran -->
-    <section class="card expense-card">
-
-        <h2>💰 Riwayat Pengeluaran</h2>
-
-        <div id="expenseList" class="expense-list">
-            <!-- Riwayat pengeluaran akan dibuat oleh JavaScript -->
-        </div>
-
-        <div class="total-expense">
-            <span>💸 Total Pengeluaran</span>
-            <strong id="totalExpense">Rp0</strong>
-        </div>
-
-    </section>
-
-</main>
+    <script src="spinner.js"></script>
 
 </body>
 </html>
