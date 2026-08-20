@@ -56,7 +56,9 @@ const defaultFoods = [
     }
 ];
 
-let foods = [...defaultFoods];
+let foods = JSON.parse(
+    localStorage.getItem("foodMenus")
+) || [...defaultFoods];
 
 let expenses = JSON.parse(
     localStorage.getItem("foodExpenses")
@@ -245,6 +247,11 @@ function renderFoodList() {
                 }
 
                 foods.splice(index, 1);
+
+                localStorage.setItem(
+                    "foodMenus",
+                    JSON.stringify(foods)
+                );
 
                 drawSpinner();
                 renderFoodList();
@@ -457,17 +464,19 @@ function addFood() {
         return;
     }
 
-
     //add makanan
     foods.push({
         nama: food,
         harga: price
     });
 
+    localStorage.setItem(
+        "foodMenus",
+        JSON.stringify(foods)
+    );
 
     foodInput.value = "";
     foodDefaultPrice.value = "";
-
 
     drawSpinner();
     renderFoodList();
@@ -753,25 +762,21 @@ function resetFoods() {
     }
 
 
-    foods =
-        [...defaultFoods];
+    foods = [...defaultFoods];
 
+    localStorage.setItem(
+        "foodMenus",
+        JSON.stringify(foods)
+    );
 
     currentRotation = 0;
 
+    canvas.style.transform = "rotate(0deg)";
 
-    canvas.style.transform =
-        "rotate(0deg)";
-
-
-    result.classList.add(
-        "hidden"
-    );
-
+    result.classList.add("hidden");
 
     foodPrice.value = "";
     foodNote.value = "";
-
 
     drawSpinner();
     renderFoodList();
